@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "narlinx": { "type": "http", "url": "https://iot.narlinx.com/mcp" }
+  }
+}

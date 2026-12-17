@@ -1,0 +1,30 @@
+{
+  "name": "narlinx",
+  "version": "0.1.0",
+  "description": "Narlinx IoT: fleet, alerts, rules, dashboards and device commands from your AI app.",
+  "author": {
+    "name": "Narlinx",
+    "url": "https://narlinx.com"
+  },
+  "homepage": "https://narlinx.com",
+  "repository": "https://github.com/narlinx/iot-skills",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Narlinx",
+    "shortDescription": "Fleet, alerts and commands",
+    "longDescription": "Work with your Narlinx IoT fleet from Codex. Check device and asset health, read alerts and telemetry, review rules and dashboards, make changes after you confirm them, and send device commands that you approve in Narlinx. You sign in with your Narlinx account, and the connection only does what your role and the scopes you grant allow.",
+    "developerName": "Narlinx",
+    "category": "Productivity",
+    "capabilities": [
+      "Read fleet health, alerts and telemetry",
+      "Make changes with confirmation",
+      "Send device commands with approval in Narlinx"
+    ],
+    "websiteURL": "https://narlinx.com",
+    "brandColor": "#D1223E",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "narlinx",
+  "owner": { "name": "Narlinx" },
+  "description": "Narlinx skills and plugins for AI apps.",
+  "plugins": [
+    {
+      "name": "narlinx",
+      "source": "./plugins/narlinx",
+      "description": "Narlinx IoT: fleet, alerts, rules, dashboards and device commands from your AI app."
+    }
+  ]
+}

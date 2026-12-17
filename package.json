@@ -1,0 +1,39 @@
+{
+  "name": "@narlinx/skills",
+  "version": "0.1.0",
+  "description": "Narlinx skills and plugins for Claude Code, Codex and other AI apps",
+  "type": "module",
+  "files": [
+    "plugins/narlinx/skills/**",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "lint": "prettier --write \"**/*.{md,json}\"",
+    "lint:check": "prettier --check \"**/*.{md,json}\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.6.2",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narlinx/iot-skills.git"
+  },
+  "lint-staged": {
+    "*.{md,json}": "prettier --write"
+  }
+}

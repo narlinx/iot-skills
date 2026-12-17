@@ -1,0 +1,4 @@
+node_modules
+
+# Placeholder tracked by the parent workspace repo.
+.gitkeep

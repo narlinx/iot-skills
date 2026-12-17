@@ -1,0 +1,127 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = resolve(import.meta.dirname, '..');
+const skillsDir = join(root, 'plugins', 'narlinx', 'skills');
+const pluginsDir = join(root, 'plugins');
+
+// The banned word of the root AGENTS.md (Wording) and its forms.
+const stem = 'cr' + 'eat';
+const banned = new RegExp(`\\b${stem}(?:e|es|ed|ing|ion|ions|or|ors)\\b`, 'i');
+const binaryExtensions = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
+
+function listFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? listFiles(path) : [path];
+  });
+}
+
+const skillNames = existsSync(skillsDir)
+  ? readdirSync(skillsDir).filter((name) => statSync(join(skillsDir, name)).isDirectory())
+  : [];
+
+type Skill = { frontmatter: Record<string, string>; body: string };
+
+// Frontmatter is plain YAML with top-level keys; the value of a key runs to the next top-level key.
+function parseSkill(text: string): Skill {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+  if (!match) throw new Error('SKILL.md has no frontmatter');
+  const frontmatter: Record<string, string> = {};
+  let key: string | null = null;
+  for (const line of match[1].split(/\r?\n/)) {
+    const top = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+    if (top) {
+      key = top[1];
+      frontmatter[key] = top[2];
+    } else if (key) {
+      frontmatter[key] += ` ${line.trim()}`;
+    }
+  }
+  for (const k of Object.keys(frontmatter)) {
+    frontmatter[k] = frontmatter[k]
+      .trim()
+      .replace(/^[>|][+-]?\s*/, '')
+      .replace(/^(['"])([\s\S]*)\1$/, '$2')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  return { frontmatter, body: match[2] };
+}
+
+describe('skills', () => {
+  it('lists the skill folders (none yet is fine)', () => {
+    expect(Array.isArray(skillNames)).toBe(true);
+  });
+
+  describe.each(skillNames)('%s', (name) => {
+    const dir = join(skillsDir, name);
+    const skillFile = join(dir, 'SKILL.md');
+
+    it('has a SKILL.md', () => {
+      expect(existsSync(skillFile)).toBe(true);
+    });
+
+    it('name matches the folder and ^[a-z0-9]+(-[a-z0-9]+)*$, at most 64 characters', () => {
+      const { frontmatter } = parseSkill(readFileSync(skillFile, 'utf8'));
+      expect(frontmatter.name).toBe(name);
+      expect(name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(name.length).toBeLessThanOrEqual(64);
+    });
+
+    it('description has 1..1024 characters', () => {
+      const { frontmatter } = parseSkill(readFileSync(skillFile, 'utf8'));
+      expect(frontmatter.description?.length).toBeGreaterThanOrEqual(1);
+      expect(frontmatter.description.length).toBeLessThanOrEqual(1024);
+    });
+
+    it('has no allowed-tools and no other frontmatter than name, description, license, metadata', () => {
+      const { frontmatter } = parseSkill(readFileSync(skillFile, 'utf8'));
+      const allowed = new Set(['name', 'description', 'license', 'metadata']);
+      expect(Object.keys(frontmatter).filter((key) => !allowed.has(key))).toEqual([]);
+      expect(frontmatter).not.toHaveProperty('allowed-tools');
+    });
+
+    it('the body is at most 500 lines', () => {
+      const { body } = parseSkill(readFileSync(skillFile, 'utf8'));
+      expect(body.split(/\r?\n/).length).toBeLessThanOrEqual(500);
+    });
+
+    it('holds only .md files', () => {
+      const others = listFiles(dir).filter((file) => !file.endsWith('.md'));
+      expect(others.map((file) => relative(dir, file))).toEqual([]);
+    });
+
+    it('every relative link resolves to a file in the skill', () => {
+      const broken: string[] = [];
+      for (const file of listFiles(dir).filter((f) => f.endsWith('.md'))) {
+        const text = readFileSync(file, 'utf8');
+        for (const link of text.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+          const target = link[1];
+          if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target)) continue;
+          const path = resolve(dirname(file), decodeURIComponent(target.split('#')[0]));
+          const inside = path === dir || path.startsWith(dir + sep);
+          if (!inside || !existsSync(path) || !statSync(path).isFile()) {
+            broken.push(`${relative(dir, file)} -> ${target}`);
+          }
+        }
+      }
+      expect(broken).toEqual([]);
+    });
+  });
+
+  it('uses no word from the banned list of the root AGENTS.md', () => {
+    const hits: string[] = [];
+    for (const file of [...listFiles(pluginsDir), join(root, 'README.md')]) {
+      if (binaryExtensions.has(file.slice(file.lastIndexOf('.')).toLowerCase())) continue;
+      readFileSync(file, 'utf8')
+        .split(/\r?\n/)
+        .forEach((line, index) => {
+          if (banned.test(line)) hits.push(`${relative(root, file)}:${index + 1}`);
+        });
+    }
+    expect(hits).toEqual([]);
+  });
+});

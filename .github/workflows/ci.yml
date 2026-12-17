@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# SKIP_PR_CI, an Actions variable that `scripts/pr-ci.sh` in narlinx/narlinx sets: while it is
+# 'true', pull requests and pushes to main skip every job below, and a skipped "CI gate" counts
+# as passed. The pre-push hook has already run the checks by then. Release Please pull requests,
+# releases and manual runs (workflow_dispatch) always run the whole pipeline.
+jobs:
+  # Appears in PR checks as "CI gate" so the org ruleset can require this name.
+  check:
+    name: CI gate
+    if: ${{ vars.SKIP_PR_CI != 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'release' || startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint:check
+      - run: npm test

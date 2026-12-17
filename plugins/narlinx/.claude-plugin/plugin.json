@@ -1,0 +1,9 @@
+{
+  "name": "narlinx",
+  "description": "Narlinx IoT: fleet, alerts, rules, dashboards and device commands from your AI app.",
+  "version": "0.1.0",
+  "author": { "name": "Narlinx" },
+  "homepage": "https://narlinx.com",
+  "repository": "https://github.com/narlinx/iot-skills",
+  "license": "Apache-2.0"
+}
