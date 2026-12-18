@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# SKIP_PR_CI, an Actions variable that `scripts/pr-ci.sh` in narlinx/narlinx sets: while it is
+# SKIP_PR_CI, an Actions variable that `scripts/pr-ci.sh` in narlinx/iot sets: while it is
 # 'true', pull requests and pushes to main skip every job below, and a skipped "CI gate" counts
 # as passed. The pre-push hook has already run the checks by then. Release Please pull requests,
 # releases and manual runs (workflow_dispatch) always run the whole pipeline.
