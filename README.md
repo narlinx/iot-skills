@@ -12,7 +12,7 @@ Task skills say how to do a job in Narlinx with the server's tools:
 
 | Skill                             | For                                                          |
 | --------------------------------- | ------------------------------------------------------------ |
-| `narlinx-org-setup`               | Setting up a whole organization from a description or a file |
+| `narlinx-org-setup`               | Setting up a whole project from a description or a file      |
 | `narlinx-devices-and-profiles`    | Devices, device profiles, fields and decoders                |
 | `narlinx-data-import`             | Importing devices or assets from a CSV or spreadsheet        |
 | `narlinx-sites-and-locations`     | Sites, buildings, floors, geofences and site access          |
@@ -21,7 +21,9 @@ Task skills say how to do a job in Narlinx with the server's tools:
 | `narlinx-dashboard-design`        | Dashboards from the widget catalog                           |
 | `narlinx-device-commands`         | Sending commands to devices with the member's approval       |
 | `narlinx-fleet-triage`            | Finding and explaining problems across a fleet               |
-| `narlinx-users-and-access`        | Roles, invitations, teams and site-limited access            |
+| `narlinx-users-and-access`        | Roles, projects, invitations, teams and site-limited access  |
+
+Every task skill starts with `list_projects` and names the `project` on each tool call; `search` spans the projects the connection may use.
 
 Know-how skills hold the domain knowledge a job needs and name no tools:
 
