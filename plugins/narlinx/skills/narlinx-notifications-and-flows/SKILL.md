@@ -25,8 +25,8 @@ Use this skill when an alert should reach particular people, when someone asks w
 
 ## Rule or flow?
 
-- A **rule** is one condition and one action: "alert when any freezer is above 8 °C for 15 minutes". Most alerting needs only rules (see `narlinx-rules-and-alerts`).
-- A **flow** is several steps: a trigger, then conditions, waits, re-checks and actions. Use one when the job needs a wait ("if the door is still open after 10 minutes"), a branch, or actions other than an alert (an email with its own text, an in-app message, setting an attribute).
+- A **rule** is a condition (one, or all or any of several readings) and one action: "alert when any freezer is above 8 °C for 15 minutes". Most alerting needs only rules (see `narlinx-rules-and-alerts`).
+- A **flow** is several steps: a trigger, then conditions, waits, re-checks and actions. Use one when the job needs a wait ("if the door is still open after 10 minutes"), a branch, or actions other than an alert (an email with its own text, an in-app message), or several actions in order. Setting one attribute when a condition holds is a rule.
 
 ## Channels
 

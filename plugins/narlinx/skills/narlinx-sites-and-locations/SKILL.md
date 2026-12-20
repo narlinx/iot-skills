@@ -46,7 +46,7 @@ No task tool covers these: find each with `find_operations` and run it with `cha
 
 - A building or a floor on an existing site: search "building" or "floor".
 - A new perimeter: the site update, with a new boundary of `[longitude, latitude]` corners.
-- An outdoor geofence: search "site geofence". A polygon of `[longitude, latitude]` corners, or a circle with a center and a radius in meters.
+- An outdoor geofence: search "site geofence". A polygon of `[longitude, latitude]` corners whose ring repeats its first point as its last (at least four points), or a circle with a center and a radius in meters.
 - An indoor geofence: search "floor geofence". The same two shapes, in meters on the floor plan.
 - Floor plan images are uploaded by the member on the floor's page in Narlinx; this server does not carry files.
 

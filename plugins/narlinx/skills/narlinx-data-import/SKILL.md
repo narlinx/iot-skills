@@ -53,11 +53,12 @@ Ask only for what the file and these defaults cannot answer and the import canno
 ## Profiles, sites and categories
 
 - **A device needs a name and a profile.**
-  - One profile for the whole file, or one per value of a type column.
+  - One profile for the whole file, or one per value of a device type column.
   - Reuse a profile only when it has the protocol the member or the file states and is for that kind of device.
   - Otherwise add one with `setup_device_profile`: a name you choose and the protocol. No decoder is needed to import. For LoRaWAN or Sigfox with an unknown payload format, add it without fields; they come with the decoder. The server may ask the member to confirm; their answer decides.
   - A profile of another protocol is never a reason to stop.
 - **An asset needs a name.**
+  - An asset type column (a model, a size): one category per value, unless the member says otherwise.
   - Look up its category and home site by name with `find_entities` (`kinds` including `asset-category` for the category; the default search leaves categories out).
   - A missing category can be added (`find_operations`, "asset category", then `change_operation`). The server may ask the member to confirm; their answer decides.
   - A missing site needs a location: add it with `setup_site` when the file or the member gives coordinates or a confirmed address; otherwise ask. The server may ask the member to confirm; their answer decides.
@@ -66,6 +67,7 @@ Ask only for what the file and these defaults cannot answer and the import canno
 ## Skip duplicates
 
 - Drop empty rows and rows repeated in the file.
+- Leave out rows the file marks as no longer in service (scrapped, retired, cancelled, decommissioned) and name each with its status; add them only when the member asks.
 - Check what exists once: list the devices (or assets) with one read, using up to 100 a page and a search on the words the names share. Compare names and identities with the file.
 - Skip the rows that already exist, unless the member asked to update them, and say which.
 - Do not look rows up one by one. A row whose identity is already taken comes back as failed (Narlinx refuses an identity another device holds) and the rest still go.

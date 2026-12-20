@@ -35,7 +35,9 @@ return decode(ctx);
 | `ctx.fragments`     | Payloads buffered earlier for a multi-part message, by key.                                                                                           |
 | `ctx.defer(key)`    | Buffers this payload under `key` and waits for the next part.                                                                                         |
 
-`ctx.meta.receivedAt` is when Narlinx received the uplink, not when the device took the reading. When the payload carries the time of the reading, return it and map it to a timestamp field with the sample-time role.
+A decoder returns what the device sent. Keep a threshold in a rule or flow the member can see and change, never in decoder code.
+
+`ctx.meta.receivedAt` is when Narlinx received the uplink, not when the device took the reading. When the payload carries the time of the reading, return it and map it to a timestamp field with the sample-time role. When the device sends none, a network server's or gateway's receive time in the payload is the closest: map that one, never another time the payload carries (a boot, a schedule), and keep the role on it unless the member asks or its clock is wrong.
 
 ## Bytes (LoRaWAN, Sigfox)
 

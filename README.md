@@ -6,6 +6,34 @@ Skills and plugins that teach AI apps how to work with Narlinx, the IoT platform
 - Skills: `plugins/narlinx/skills/<name>/SKILL.md`
 - npm package: `@narlinx/skills` on GitHub Packages (the layout of this repo, the skills under `plugins/narlinx/skills/`)
 
+## Skills
+
+Task skills say how to do a job in Narlinx with the server's tools:
+
+| Skill                             | For                                                          |
+| --------------------------------- | ------------------------------------------------------------ |
+| `narlinx-org-setup`               | Setting up a whole organization from a description or a file |
+| `narlinx-devices-and-profiles`    | Devices, device profiles, fields and decoders                |
+| `narlinx-data-import`             | Importing devices or assets from a CSV or spreadsheet        |
+| `narlinx-sites-and-locations`     | Sites, buildings, floors, geofences and site access          |
+| `narlinx-rules-and-alerts`        | Rules that raise alerts, and handling those alerts           |
+| `narlinx-notifications-and-flows` | Sending alerts to people and automating responses with flows |
+| `narlinx-dashboard-design`        | Dashboards from the widget catalog                           |
+| `narlinx-device-commands`         | Sending commands to devices with the member's approval       |
+| `narlinx-fleet-triage`            | Finding and explaining problems across a fleet               |
+| `narlinx-users-and-access`        | Roles, invitations, teams and site-limited access            |
+
+Know-how skills hold the domain knowledge a job needs and name no tools:
+
+| Skill                          | For                                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `narlinx-lorawan-payloads`     | Reading payload documents: byte order, scales, envelopes, encoders, Class A downlinks           |
+| `narlinx-cold-chain`           | Temperature monitoring to EU GDP: probes, defrosts, excursion reports, mean kinetic temperature |
+| `narlinx-condition-monitoring` | Vibration: ISO 10816-3 zones and classes (and where ISO 20816-3 differs), trends and spikes     |
+| `narlinx-water-networks`       | Water networks: night flow and leaks, reservoir levels, stuck sensors, pressure zones           |
+| `narlinx-fleet-telematics`     | Vehicle tracking: speed units, dwell at customers, delivery windows and time zones              |
+| `narlinx-returnable-packaging` | Returnable packaging pools: loops, holding times, swaps, and what Narlinx does not record       |
+
 ## Install
 
 ### Claude Code

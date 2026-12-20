@@ -80,7 +80,7 @@ No rule condition detects silence. When the member wants this checked regularly,
    - what made up the spike;
    - rules firing again and again on the same device.
 2. A rule that fires again and again on one device is noise: suggest a longer window or another threshold (`narlinx-rules-and-alerts`).
-3. To clear a storm, agree on the exact set and count with the member, then `resolve_alerts` or `acknowledge_alerts`. The server asks the member to confirm the count (its form, or a `confirmToken` you send back with the same arguments, once, within five minutes), and their answer decides. At most 500 alerts per call.
+3. To clear a storm, say the exact set and count, then call `resolve_alerts` or `acknowledge_alerts`. The server asks the member to confirm the count (its form, or a `confirmToken` you send back with the same arguments, once, within five minutes), and their answer decides. At most 500 alerts per call.
 
 ## A morning review
 

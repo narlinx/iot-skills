@@ -25,7 +25,7 @@ Use this skill to onboard a kind of device (its profile, fields and decoder), to
   - an optional decoder;
   - its fields (at most 100 in all): readings and events;
   - how commands reach it.
-- Every device belongs to exactly one profile. Moving a device to another profile changes which fields it stores and which profile rules watch it; say so to the member before you do it.
+- Every device belongs to exactly one profile. Moving a device to another profile changes which fields it stores and which profile rules watch it; say so in the same answer when you move it.
 - A device may carry **identities**: the ids an outside network knows it by. Each is unique in the organization (Narlinx refuses an identity another device holds). Kinds:
   - `lorawan-deveui`, the 16 hex digits of a LoRaWAN DevEUI;
   - `sigfox`;
@@ -49,7 +49,7 @@ Use this skill to onboard a kind of device (its profile, fields and decoder), to
 - Units come from the organization's unit catalog (°C, %, km/h, V).
 - Optional `min` and `max` let data quality checks flag readings outside them.
 - **Roles** give a field a meaning Narlinx acts on:
-  - sample time: a `timestamp` field that is the time of the reading, at most one per profile;
+  - sample time: a `timestamp` field with the reading's time in the payload, at most one per profile: the device's measurement time, else a gateway's or network server's receive time, never another time it carries (a boot, a schedule, a last event). Without the role each reading takes the time it reached Narlinx, so a late or buffered uplink lands at the wrong time. Keep it, also when the member calls it the receive time; take it off only when they ask or its clock is wrong, and say so;
   - device location: a `location` field, at most one per profile, used for maps, sites and geofences. Core gives this role to the profile's first location field; a second location field gets none;
   - battery level: a percent field, or a number in %, at most one per profile. Low-battery checks read it.
   - A second field with a role a live field already holds is refused (Narlinx says the role is taken).

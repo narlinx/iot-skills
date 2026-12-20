@@ -45,6 +45,7 @@ Defaults:
 - Names from the member's words ("Istanbul Warehouse"); devices numbered with two digits ("Temperature Sensor 01").
 - One device profile per kind of device. When its payload can be read (JSON over MQTT or HTTP, or a known format with its decoder), give it a field for each thing the member wants measured: temperature in °C with 1 decimal, humidity as a percent, battery as a percent that stays on the device (`deviceOnly`) and is marked as the battery (`batteryLevel`).
 - Devices split evenly across the named sites, unless the member gave a split.
+- One asset category per kind the member's list names (a model, a size), unless they say otherwise.
 - A site drawn as a circle around its center: 150 m for a building or warehouse, 500 m for a campus, port or yard.
 - Alert severity `warning`; `critical` only when the member says urgent or critical.
 - No notification channel unless the member asks for email, SMS or a narrower audience: a firing alert already reaches every member's in-app inbox.
@@ -59,8 +60,10 @@ Every step that writes may make the server ask the member to confirm; the member
 3. **Devices.** `generate_devices` with the profile id and up to 50 devices a call, one profile a call. Put the identities you were given on each row (LoRaWAN DevEUI, IMEI, ICCID, MAC, Sigfox ID). Adding records asks no confirmation; if the server ever asks, the member's answer decides.
 4. **Assets.** `generate_assets` with up to 50 assets a call, each with its home site and up to 5 devices to link. Do this whenever the job adds sites and devices together: a device has no site of its own, it is in the home site of the asset it is linked to. An unlinked device is in no site, and members limited to some sites do not see it. For fixed sensors, add one asset per device, named after it ("Warehouse 1 Sensor 01"). As with devices, adding asks no confirmation.
 5. **Channels**, only for email, SMS or a narrower in-app audience. List the existing channels (`find_operations`, "notification channels", then `read_operation`) and reuse one with the same recipients. `change_operation` refuses a channel's recipients, so a new channel is added by the member in Narlinx; ask them, and go on with the rest meanwhile.
-6. **Rules.** Only on profiles that have fields. `set_rule` on the profile, so it covers every device of it: one rule per condition, each with an alert action; put the channel ids in the alert's channel list. Details in `narlinx-rules-and-alerts`.
+6. **Rules.** Only on profiles that have fields. `set_rule` on the profile, so it covers every device of it: one rule per alarm (its conditions joined with `all` or `any` where the alarm needs several), each with an alert action (channel ids in the alert's channel list) or setting an attribute. Keep each limit in a rule or flow, never in decoder code. Details in `narlinx-rules-and-alerts`.
 7. **Dashboard.** `dashboard_catalog` once, then `design_dashboard` without a dashboard id and with a name of its own, so it is a new dashboard. Details in `narlinx-dashboard-design`.
+
+With a long import (several batches), add the categories, the geofences (not their assignments), the channels, rules and dashboard before the devices and assets: none needs rows, so an import that stops leaves them done. Assign geofences after each batch of assets.
 
 ## Running the job
 

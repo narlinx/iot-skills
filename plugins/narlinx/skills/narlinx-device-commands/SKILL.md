@@ -71,7 +71,7 @@ Tell the member which applies and what it means for timing before they approve.
 
 - Only `acknowledged` confirms the device did it. Many devices never report a result, so a command can stay `dispatched`: say it was handed over, not that it worked.
 - Never resend to check progress. Read the status again instead.
-- `entity_timeline` for the device shows each command's status changes beside its alerts, events and data-quality flags. To see whether a reading changed afterwards, read that field with `get_telemetry`.
+- `entity_timeline` for the device shows each command's status changes beside its alerts, events and data-quality flags. To see whether a reading changed afterwards, read that field with `get_telemetry`. Once a command is acknowledged, or dispatched on a device that never acknowledges, read the readings it was meant to change (the points named to watch) taken after that, with their times; none yet: say when the next is due and offer to look then.
 
 ## Cancel
 
