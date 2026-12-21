@@ -52,6 +52,7 @@ Use this skill to set up and read vehicle tracking: speed alerts in the right un
 - Harsh driving reported as events is watched with a rule on the event; each occurrence is one event.
 - Geofence entries and exits are dated with the reading's time. When the tracker's payload carries its fix time and the profile uses it as the reading's time, a backlog delivered late still lands at the right times; otherwise visits shift by the delay.
 - A dwell alert needs two things: a dwell threshold on the vehicle's assignment to the geofence, and a geofence rule for dwell on the vehicle or its category. The threshold belongs to one vehicle at one geofence.
+- Visits are kept as stays: each has its entry, its exit and a state (`closed`, `open`, or `silent` when the tracker has gone quiet). Read them with the stay list and summary operations (`find_operations` "geofence stays", "dwell time"). A short exit and re-entry within a few minutes of the same place is already one stay. A vehicle still inside is ongoing; a silent one counts only up to its last contact, so say that the visit's end is unknown.
 - Rules cannot depend on the clock, so anything tied to hours of the day or to a delivery window is checked by reading the trips and visits afterwards.
 
 ## Tell the member

@@ -34,15 +34,15 @@ Use this skill to build a new dashboard in one call, to add widgets to one that 
 
 12 columns; a row unit is 80 px; at most 50 widgets on a dashboard, and no widget may reach below row 200.
 
-| Type        | Default | Smallest to largest | Shows                                                                 |
-| ----------- | ------- | ------------------- | --------------------------------------------------------------------- |
-| metric      | 3×2     | 2×2 to 6×3          | One number: a count or a reading                                      |
-| gauge       | 3×3     | 2×2 to 4×4          | One reading against its range: arc, thermometer, battery, bar or tank |
-| chart       | 6×4     | 4×3 to 12×6         | Readings over time, alert activity, a scatter                         |
-| breakdown   | 6×4     | 4×3 to 12×6         | Devices, assets or alerts counted by one dimension (status, site, …)  |
-| list        | 6×5     | 4×4 to 12×8         | Alerts, devices, assets or events                                     |
-| outdoor-map | 6×4     | 4×3 to 12×6         | Device or asset positions, a trail, event markers                     |
-| indoor-map  | 6×5     | 4×4 to 12×8         | One device or asset on a floor plan                                   |
+| Type        | Default | Smallest to largest | Shows                                                                                   |
+| ----------- | ------- | ------------------- | --------------------------------------------------------------------------------------- |
+| metric      | 3×2     | 2×2 to 6×3          | One number: a count, a reading or a dwell figure                                        |
+| gauge       | 3×3     | 2×2 to 4×4          | One reading against its range: arc, thermometer, battery, bar or tank                   |
+| chart       | 6×4     | 4×3 to 12×6         | Readings over time, alert activity, a scatter, dwell time or charges per day or week    |
+| breakdown   | 6×4     | 4×3 to 12×6         | Devices, assets or alerts counted by one dimension (status, site, …), or dwell by group |
+| list        | 6×5     | 4×4 to 12×8         | Alerts, devices, assets, events or geofence stays                                       |
+| outdoor-map | 6×4     | 4×3 to 12×6         | Device or asset positions, a trail, event markers                                       |
+| indoor-map  | 6×5     | 4×4 to 12×8         | One device or asset on a floor plan                                                     |
 
 A size outside a type's range is refused, never cut to fit.
 
@@ -63,6 +63,7 @@ Ready-made plans:
 - **Cold chain:** KPI strip with the average temperature; temperature by device beside a humidity gauge; firing alerts; devices ranked by temperature.
 - **One site:** the overview with every widget filtered to that site.
 - **Tracking:** assets map beside the geofence events (`events-map`); assets by category; assets outside their home site.
+- **Yard, demurrage or partner dwell:** KPI strip of dwell figures (charges this month, assets dwelling now, assets past their free time, time inside); time inside per day by site beside charges by site; the longest open stays with their charges; time inside by category. See "Dwell widgets" below.
 - **Empty project:** a KPI strip and an alerts list, which fill in as devices report. Say so.
 
 ## Choosing what each widget shows
@@ -70,6 +71,22 @@ Ready-made plans:
 - A short title that says what it shows: "Freezer temperature, last 24 h".
 - A shared dashboard describes groups (counts and averages filtered by profile, site, category or severity), not one device by id, so it stays right as devices come and go. One device belongs on a personal dashboard, or where the member named it.
 - The last 24 hours for operations; the last 7 days for trends.
+
+## Dwell widgets
+
+Time assets spend in geofences and what it costs (see `narlinx-sites-and-locations`, "Stays and dwell time") fill four sources on the existing types; `dashboard_catalog` gives each one's shape and an example:
+
+- `dwell-metric` on a metric: `measure` `inside-time`, `stays`, `open-stays`, `charges` or `assets-dwelling` (assets with an open stay now; `minHours` keeps those dwelling at least that long, such as 72 for past a free time of three days; `categoryIds` narrows it to the categories that visit, so machines that live on the site are left out).
+- `dwell-breakdown` on a breakdown: `inside-time`, `stays` or `charges` grouped by `geofence`, `site`, `asset` or `category`, the largest `limit` groups (1 to 20, 8 by default), with `includeOther` for the rest.
+- `dwell-stays` on a list: stays still open (`open-silent`, the default), `closed` or `any`, the longest open first or the newest first, with `showCharges` for each stay's charge.
+- `dwell-series` on a chart: `inside-time` or `charges` per day or week (`bucketInterval` `1d` or `1w`), optionally one line or bar per geofence, site or category (`groupBy`, up to `limit` groups, 1 to 10).
+
+Each takes `siteIds`, `geofenceIds` and `categoryIds` (none means the whole project) and a `period`: `7d`, `30d` (the default), `90d`, `this-month` or `last-month`, months in the member's own time zone. `assets-dwelling` reads `siteIds` and `categoryIds`, never `geofenceIds`.
+
+- **One currency per charges widget.** A charges widget needs its `currency` (ISO 4217, such as `EUR`) and shows only the stays priced in it. When the project's rates use two currencies (`find_operations`, "dwell rates"), add a widget per currency, never one figure for both.
+- **Geofences overlap.** A site's boundary holds its inner areas, so grouped by geofence the times add up to more than the whole. Add up by site or category; show geofence groups as a list, lines or bars side by side (the chart never stacks them), never as a pie.
+- **Access.** The widgets need events read access and charges also dwell rates read access; without it the member sees the widget's "no access" state. On a board shared with such members, keep charges to the widgets that need them.
+- **Phones.** The iOS and Android apps show these widgets as a tile that points to the web for now; say so when the member asks for a board for the phone.
 
 ## Build a new dashboard
 
