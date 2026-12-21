@@ -112,6 +112,56 @@ describe('skills', () => {
     });
   });
 
+  it('every task skill teaches list_projects and the project argument', () => {
+    const taught: string[] = [];
+    const missing: string[] = [];
+    for (const name of skillNames) {
+      const { body } = parseSkill(readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8'));
+      const section = /^## Working with the Narlinx server\n([\s\S]*?)(?=^## )/m.exec(body)?.[1];
+      if (section === undefined) continue;
+      taught.push(name);
+      if (!section.includes('`list_projects`') || !section.includes('`project`')) missing.push(name);
+    }
+    expect(taught).toHaveLength(10);
+    expect(missing).toEqual([]);
+  });
+
+  it('every task skill keeps the shared project bullets and the Read-first change', () => {
+    const required: Array<[string, (text: string, section: string) => boolean]> = [
+      ['PROJECT_NOT_FOUND bullet', (_t, s) => s.includes('`PROJECT_NOT_FOUND`')],
+      ['search id form', (_t, s) => s.includes('`<kind>:<projectId>:<uuid>`')],
+      ['?project= links', (_t, s) => s.includes('`?project=`')],
+      ['projectId on find_entities', (_t, s) => s.includes('carry `projectId`')],
+      ['organization tools take no project', (_t, s) => /Organization tools take no `project`/.test(s)],
+      ['no move between projects', (_t, s) => s.includes('Records never move between projects')],
+      ['Read first names list_projects', (t) => /`list_projects`, then `org_overview` with the `project`/.test(t)],
+    ];
+    const missing: string[] = [];
+    for (const name of skillNames) {
+      const text = readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8');
+      const section = /^## Working with the Narlinx server\n([\s\S]*?)(?=^## )/m.exec(text)?.[1];
+      if (section === undefined) continue;
+      for (const [label, check] of required) if (!check(text, section)) missing.push(`${name}: ${label}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('users-and-access has its Projects section and the README names the project flow', () => {
+    const users = readFileSync(join(skillsDir, 'narlinx-users-and-access', 'SKILL.md'), 'utf8');
+    expect(users).toMatch(/^## Projects\n[\s\S]*`project:read-all`[\s\S]*?^## /m);
+    expect(users).toMatch(/organization operations take no `project`/);
+    const readme = readFileSync(join(root, 'README.md'), 'utf8');
+    expect(readme).toContain('Every task skill starts with `list_projects` and names the `project` on each tool call');
+  });
+
+  it('the dashboard skills name project, never organization, as the shared dashboard scope', () => {
+    for (const name of ['narlinx-dashboard-design', 'narlinx-org-setup']) {
+      const text = readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8');
+      expect(text, name).toMatch(/scope:? `project`/);
+      expect(text, name).not.toMatch(/`organization` when|organization dashboards?\b/i);
+    }
+  });
+
   it('uses no word from the banned list of the root AGENTS.md', () => {
     const hits: string[] = [];
     for (const file of [...listFiles(pluginsDir), join(root, 'README.md')]) {
