@@ -21,7 +21,7 @@ Variations: units exchanged one for one at delivery, collections by a third part
 
 ## What to measure
 
-- **Holding time (dwell)** at each site: departure minus arrival, or now minus arrival for a unit still there.
+- **Holding time (dwell)** at each site: departure minus arrival, or now minus arrival for a unit still there. Narlinx keeps each visit as a stay, so read holding times from the stays and their summary (`narlinx-sites-and-locations`, "Watch assets in an area") instead of pairing entries and exits by hand.
 - **Allowed holding time:** what the contract or the operation allows at each kind of site (for example a number of days at a customer and fewer at the wash). Past it the unit is **overdue**: chased, charged a daily fee, or counted as lost after a longer time.
 - **Overdue tiers:** a warning at the allowed time and a critical level later. A unit's due time is its arrival plus the allowed time; give it in the site's local time.
 - **Cycle (turn) time:** from leaving the depot to leaving it again. Turns per year are 365 divided by the average cycle days.
@@ -71,7 +71,7 @@ Narlinx does not record, so say it plainly when asked:
 
 - **custody:** who signed for a unit, handovers, partial deliveries, proof of delivery or signatures;
 - **orders and shipments:** delivery notes, quantities exchanged, the balance of untracked units at a customer;
-- **money:** rental or holding fees, invoices, charges for lost units;
+- **money, mostly:** invoices, payments and charges for lost units. What Narlinx does hold is dwell rates (a price per geofence, optionally per asset category, set by the member in the web under Settings, Project, Dwell rates) and the charge each stay works out to under them, read on demand and never stored as an invoice. Rental or holding fees that do not follow dwell time in a geofence are outside it;
 - **work at the wash or repair site:** work orders and repair records;
 - **where untracked units are.**
 
@@ -80,6 +80,8 @@ The closest in Narlinx is an attribute on the unit (a text attribute can hold a 
 ## In Narlinx: overdue alerts
 
 - An entry or exit is written whenever a tracked unit crosses a site's boundary, without any assignment. An overdue alert needs more: a dwell threshold on each unit's assignment to the site or geofence, and a geofence rule for dwell on the unit's category (or on the unit).
+- Holding time and its charge per customer site come from the stays: read the summary, then the charges of its groups with `keys`, through `find_operations` ("dwell time", "dwell charges"). Show each amount with its currency and never add different currencies. Units still at the site are ongoing and their charges provisional.
+- Units at a customer past their allowed time right now come from the asset list's dwell filters (`narlinx-sites-and-locations`, "Dwell on the asset list"): dwelling at that site for more than the allowed hours, longest first. A partner dwell board shows the same with its charges on a dashboard (`narlinx-dashboard-design`, "Dwell widgets").
 - A dwell threshold belongs to one asset at one geofence. More than one time limit for the same place therefore means more than one geofence drawn over it; tell the member how each limit was set up.
 - Units times sites make many assignments (250 units at 8 customer sites is 2,000): work in batches.
 - An assignment to a site's boundary made while a unit is already inside counts from the unit's real arrival there, so a unit already past its threshold raises its alert within about a minute.
