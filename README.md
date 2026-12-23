@@ -75,8 +75,7 @@ Add a custom connector with the address `https://iot.narlinx.com/mcp`. Apps that
 
 ```
 npm install
-npm test
-npm run lint:check
+npm run check   # formatting and tests, also the pre-push hook
 ```
 
 The tests check every skill (name, description, size, links, plain markdown) and the plugin manifests.
