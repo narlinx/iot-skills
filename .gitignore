@@ -2,3 +2,6 @@ node_modules
 
 # Placeholder tracked by the parent workspace repo.
 .gitkeep
+
+# Generated (Graphify knowledge graph)
+graphify-out/

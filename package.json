@@ -11,7 +11,8 @@
     "test": "vitest run",
     "lint": "prettier --write \"**/*.{md,json}\"",
     "lint:check": "prettier --check \"**/*.{md,json}\"",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check": "node scripts/repo-check.mjs lint:check test"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
