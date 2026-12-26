@@ -9,18 +9,18 @@
   ],
   "scripts": {
     "test": "vitest run",
-    "lint": "prettier --write \"**/*.{md,json}\"",
-    "lint:check": "prettier --check \"**/*.{md,json}\"",
+    "format": "oxfmt \"**/*.{md,json}\"",
+    "format:check": "oxfmt --check \"**/*.{md,json}\"",
     "prepare": "husky",
-    "check": "node scripts/repo-check.mjs lint:check test"
+    "check": "node scripts/repo-check.mjs format:check test"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.6.2",
-    "vitest": "^4.1.10"
+    "oxfmt": "0.84.0",
+    "vitest": "^5.0.3"
   },
   "engines": {
     "node": ">=24"
@@ -35,6 +35,6 @@
     "url": "git+https://github.com/narlinx/iot-skills.git"
   },
   "lint-staged": {
-    "*.{md,json}": "prettier --write"
+    "*.{md,json}": "oxfmt"
   }
 }
