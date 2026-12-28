@@ -1,6 +1,6 @@
 {
   "name": "@narlinx/skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Narlinx skills and plugins for Claude Code, Codex and other AI apps",
   "type": "module",
   "files": [

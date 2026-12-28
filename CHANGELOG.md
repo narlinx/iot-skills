@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/narlinx/iot-skills/compare/v0.1.0...v0.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* name no tool in the know-how skills ([#10](https://github.com/narlinx/iot-skills/issues/10)) ([44a42eb](https://github.com/narlinx/iot-skills/commit/44a42eb3f0b4ac40fcbfb859422b7f35fb8eb6fc))
+
 ## 0.1.0 (2026-12-28)
 
 
