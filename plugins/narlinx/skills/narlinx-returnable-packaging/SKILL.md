@@ -80,7 +80,7 @@ The closest in Narlinx is an attribute on the unit (a text attribute can hold a 
 ## In Narlinx: overdue alerts
 
 - An entry or exit is written whenever a tracked unit crosses a site's boundary, without any assignment. An overdue alert needs more: a dwell threshold on each unit's assignment to the site or geofence, and a geofence rule for dwell on the unit's category (or on the unit).
-- Holding time and its charge per customer site come from the stays: read the summary, then the charges of its groups with `keys`, through `find_operations` ("dwell time", "dwell charges"). Show each amount with its currency and never add different currencies. Units still at the site are ongoing and their charges provisional.
+- Holding time and its charge per customer site come from the stays: read the summary, then the charges of its groups with `keys`. Search the operations for "dwell time" and "dwell charges". Show each amount with its currency and never add different currencies. Units still at the site are ongoing and their charges provisional.
 - Units at a customer past their allowed time right now come from the asset list's dwell filters (`narlinx-sites-and-locations`, "Dwell on the asset list"): dwelling at that site for more than the allowed hours, longest first. A partner dwell board shows the same with its charges on a dashboard (`narlinx-dashboard-design`, "Dwell widgets").
 - A dwell threshold belongs to one asset at one geofence. More than one time limit for the same place therefore means more than one geofence drawn over it; tell the member how each limit was set up.
 - Units times sites make many assignments (250 units at 8 customer sites is 2,000): work in batches.
