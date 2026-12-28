@@ -69,13 +69,14 @@ Prefer the widest owner that matches what the member said: "every freezer" is th
 - An **alert** with a severity: `info`, `warning` or `critical`. Its channel list sends it to email, SMS or in-app channels.
 - With no in-app channel on the rule, a new alert reaches every member's in-app inbox. An in-app channel with its own audience replaces that.
 - A channel must be enabled and of type email, SMS or in-app.
+- **Message**: write `action.message` for every new alert, at most 300 characters, in the member's language. It goes out word for word in the alert, its emails and its SMS, and an SMS holds nothing else, not even the rule's name; without one a reading rule says only that it triggered. Say what is wrong and what to do, and name the place or equipment: "Cold room 3 is above 8 °C. Close the door and call service." No placeholders: nothing is filled in. On a profile or category rule one text serves every device or asset, so name the kind ("A freezer is above 8 °C"), never one of them.
 - **Set an attribute**: `set-attribute` with the attribute's id and a value, written on the device or asset that matched: an attribute of the profile for profile and device rules, of the category for category and asset rules. A select takes its option's value, never its label.
 - A rule does one action. An alert and an attribute: a rule for each on the same condition, or a flow. A command or several steps in order: a flow (`narlinx-notifications-and-flows`).
 - Keep a threshold in a rule or flow the member can see and change, never in decoder code.
 - A rule meant to catch an event the readings already show sets its line past the normal working range and short of the worst that event reached (its mildest episode, when there were several), so a repeat crosses it. Say each saved threshold in the field's unit, with what it means in the member's terms.
 - When the response is a manual action (someone refills, resets, restarts), the alert also goes to the person who does it, on the channel the member named for them (else in-app, and name the missing contact as the next step).
 
-**Updating a rule:** pass the rule id and only what changes. A threshold and a severity can change together. To change the recipients, give the whole channel list. To change a rule of several conditions, send its whole group; a time window or a named geofence it had stays on the same field.
+**Updating a rule:** pass the rule id and only what changes. A threshold and a severity can change together. To change the recipients, give the whole channel list. To change the message alone, send the action with its type and the message; a severity or channel change keeps the message there is. To change a rule of several conditions, send its whole group; a time window or a named geofence it had stays on the same field.
 
 ## Offline and silent devices
 
@@ -113,6 +114,7 @@ Resolving an alert does not fix its cause. When the same rule keeps firing, sugg
 
 - The rule in plain words ("Alert, warning, when any freezer is above 8 °C for 15 minutes"), its owner and its link.
 - Who will hear about it: every member's in-app inbox, or the channels on the rule.
+- The message they will read, word for word.
 - For bulk changes: how many alerts changed, and which rule caused most of them.
 
 ## Common mistakes
