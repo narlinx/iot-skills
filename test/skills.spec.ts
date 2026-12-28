@@ -126,6 +126,25 @@ describe('skills', () => {
     expect(missing).toEqual([]);
   });
 
+  // The in-app assistant reads the know-how skills too, and its tools have other names.
+  it('no know-how skill names a tool of the server', () => {
+    const words = (text: string) => text.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/g) ?? [];
+    const texts = skillNames.map((name) => {
+      const files = listFiles(join(skillsDir, name)).filter((file) => file.endsWith('.md'));
+      const text = files.map((file) => readFileSync(file, 'utf8')).join('\n');
+      return { name, text, isTask: /^## Working with the Narlinx server$/m.test(text) };
+    });
+    // The snake_case words of the task skills are the server's tools.
+    const tools = new Set(texts.filter((skill) => skill.isTask).flatMap(({ text }) => words(text)));
+    expect(tools).toContain('find_operations');
+    const named = texts
+      .filter((skill) => !skill.isTask)
+      .flatMap(({ name, text }) =>
+        [...new Set(words(text))].filter((word) => tools.has(word)).map((word) => `${name}: ${word}`),
+      );
+    expect(named).toEqual([]);
+  });
+
   it('every task skill keeps the shared project bullets and the Read-first change', () => {
     const required: Array<[string, (text: string, section: string) => boolean]> = [
       ['PROJECT_NOT_FOUND bullet', (_t, s) => s.includes('`PROJECT_NOT_FOUND`')],
