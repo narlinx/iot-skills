@@ -1,7 +1,7 @@
 {
   "name": "narlinx",
   "description": "Narlinx IoT: fleet, alerts, rules, dashboards and device commands from your AI app.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Narlinx"
   },
