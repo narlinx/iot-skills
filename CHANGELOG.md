@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/narlinx/iot-skills/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* say that device IDs are found in any letter case ([#12](https://github.com/narlinx/iot-skills/issues/12)) ([e4c01a8](https://github.com/narlinx/iot-skills/commit/e4c01a895a02ab01f27545d6d6ab65422862ff81))
+
 ## [0.1.1](https://github.com/narlinx/iot-skills/compare/v0.1.0...v0.1.1) (2026-12-28)
 
 
